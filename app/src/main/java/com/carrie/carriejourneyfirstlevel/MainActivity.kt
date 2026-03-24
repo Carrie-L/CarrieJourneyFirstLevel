@@ -11,6 +11,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -61,13 +64,13 @@ class MainActivity : AppCompatActivity() {
 //        在 MainActivity 里用 `lifecycleScope.launch` 启动一个协程，`delay(2000)` 后更新一个 TextView 的文字。再用 `withContext(Dispatchers.IO)` 模拟一次"网络请求"（就是 delay + 返回假数据）。
 //        - 练什么：协程基础、线程切换
 //        - 不许用 Thread 或 Handler
-
+        val textView = findViewById<TextView>(R.id.tv_hello)
 
         lifecycleScope.launch {
             Log.d(TAG, "start...")
             delay(2000)
 
-           val textView = findViewById<TextView>(R.id.tv_hello)
+
             textView.text = "Hi, Coroutines！"
 
             withContext(Dispatchers.IO) {
@@ -82,6 +85,24 @@ class MainActivity : AppCompatActivity() {
             Log.d(TAG, "finish.")
         }
 
+        lifecycleScope.launch {
+            withContext(Dispatchers.Main){
+                emitPrice().take(10).collect { value ->
+                    textView.text = "$value"
+                }
+            }
+        }
+
+        startActivity(android.content.Intent(this, com.carrie.carriejourneyfirstlevel.collapsing.CollapsingProfileActivity::class.java))
+
+    }
+
+    private fun emitPrice(): Flow<Int> = flow {
+        var count = 0
+        flow {
+            delay(1000)
+            emit(count++)
+        }
     }
 
     private fun greet1(name: String?): String {
@@ -96,7 +117,7 @@ class MainActivity : AppCompatActivity() {
         return "${this}万円"
     }
 
-    private fun filterApartments(list: List<Apartment>, condition: (Apartment) -> Boolean): List<Apartment>{
+    private fun filterApartments(list: List<Apartment>, condition: (Apartment) -> Boolean): List<Apartment> {
         return list.filter { condition.invoke(it) }
     }
 

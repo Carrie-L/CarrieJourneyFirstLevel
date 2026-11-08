@@ -11,7 +11,12 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.CarrieJourneyFirstLevel">
+        <activity
+            android:name=".ui.ApartmentCardActivity"
+            android:exported="false" />
         <activity android:name=".collapsing.CollapsingProfileActivity" />
+        <activity android:name=".LoginActivity" />
+        <activity android:name=".tab.ViewPagerDemoActivity" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

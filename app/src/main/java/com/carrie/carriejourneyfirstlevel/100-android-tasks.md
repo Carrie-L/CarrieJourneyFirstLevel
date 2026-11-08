@@ -40,17 +40,17 @@
 - 练什么：协程基础、线程切换
 - 不许用 Thread 或 Handler
 
-**#6 — Flow 基础**
+**#6 — Flow 基础** ✅
 创建一个 `flow {}`，每秒 emit 一个递增的数字（模拟实时房价更新），在 Activity 里用 `lifecycleScope` 收集并显示到 TextView 上。加一个 `take(10)` 让它 10 次后停止。
 - 练什么：Flow 创建和收集
 - 加分：用 `map` 把数字转成 "現在の家賃: ○万円"
 
-**#7 — sealed class + when**
+**#7 — sealed class + when** ✅
 定义一个 `sealed class UiState`，包含 `Loading`、`Success(val data: List<Apartment>)`、`Error(val message: String)` 三个子类。写一个函数接收 `UiState` 参数，用 `when` 分别处理三种状态并打印不同信息。
 - 练什么：sealed class、模式匹配
 - 这是 Android 状态管理的基础模式
 
-**#8 — 接口与泛型**
+**#8 — 接口与泛型** ✅
 定义一个泛型接口 `Repository<T>`，包含 `suspend fun getAll(): List<T>` 和 `suspend fun getById(id: Int): T?`。写一个 `FakeApartmentRepository` 实现它，返回硬编码的假数据。
 - 练什么：接口、泛型、协程与接口结合
 - 这是后面 Clean Architecture 的基础
@@ -59,27 +59,27 @@
 
 ### 基础 UI 手感（#9-17）
 
-**#9 — ConstraintLayout 登录页**
+**#9 — ConstraintLayout 登录页** ✅
 不用 AI，纯手写一个登录页面：顶部一个 Logo（用 ImageView 放一张图或占位色块），中间两个 TextInputLayout（邮箱、密码），底部一个登录按钮。全部用 ConstraintLayout 约束。
 - 练什么：ConstraintLayout 的 constraint 写法
 - 要求：按钮宽度 match_constraint，左右 margin 24dp
 
-**#10 — LinearLayout + CardView 房产卡片**
+**#10 — LinearLayout + CardView 房产卡片** ✅
 用 LinearLayout + CardView 做一个房产信息卡片，包含：房源图片（placeholder）、物件名、家賃、最寄り駅 + 徒歩分钟、間取り。模仿 suumo 的卡片样式。
 - 练什么：LinearLayout 嵌套、CardView 圆角阴影
 - 加分：用 MaterialCardView
 
-**#11 — RecyclerView 静态列表**
+**#11 — RecyclerView 静态列表** ✅
 用 RecyclerView 展示 10 条房产假数据（用 #2 的 data class）。写完整的 Adapter + ViewHolder + item 布局。
 - 练什么：RecyclerView 三件套
 - 要求：先不用 ListAdapter，用最基础的 RecyclerView.Adapter
 
-**#12 — RecyclerView + ListAdapter + DiffUtil**
+**#12 — RecyclerView + ListAdapter + DiffUtil** ✅
 把 #11 改成 ListAdapter，实现 DiffUtil.ItemCallback。加一个按钮点击后过滤出租金低于 8 万的，观察列表动画。
 - 练什么：ListAdapter、DiffUtil
 - 面试必问点
 
-**#13 — ViewPager2 + TabLayout**
+**#13 — ViewPager2 + TabLayout** ✅
 做一个 3 个 Tab 的页面：「おすすめ」「新着」「お気に入り」，每个 Tab 对应一个 Fragment，里面先放一个 TextView 占位。
 - 练什么：ViewPager2、TabLayout、Fragment 基础
 - 加分：自定义 Tab 样式
@@ -108,7 +108,7 @@
 
 ### Jetpack 基础组件（#18-25）
 
-**#18 — ViewModel + LiveData**
+**#18 — ViewModel + LiveData** ✅
 把 #11 的房产列表数据搬到 ViewModel 里，用 LiveData 暴露给 Activity 观察。Activity 里不再直接持有数据。
 - 练什么：ViewModel 创建、LiveData observe
 - 要求：先用 LiveData，后面会换成 StateFlow
@@ -532,7 +532,7 @@
 
 | 阶段 | 任务范围 | 预计周期 | 完成数 |
 |------|---------|---------|--------|
-| 第一阶段：手感恢复 | #1-25 | 2-3 周 | /25 |
+| 第一阶段：手感恢复 | #1-25 | 2-3 周 | 14/25 |
 | 第二阶段：组合+小项目 | #26-55 | 4-5 周 | /30 |
 | 第三阶段：架构工程化 | #56-75 | 3-4 周 | /20 |
 | 第四阶段：性能优化 | #76-88 | 2-3 周 | /13 |

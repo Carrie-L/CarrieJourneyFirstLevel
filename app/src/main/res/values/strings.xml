@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">CarrieJourneyFirstLevel</string>
+    <string name="logo">Logo</string>
+    <string name="login_title">ようこそ</string>
+    <string name="email_hint">メールアドレス</string>
+    <string name="password_hint">パスワード</string>
+    <string name="login_button">ログイン</string>
+    <string name="login_empty_hint">メールとパスワードを入力してください</string>
+    <string name="login_welcome">ようこそ、%1$s</string>
 </resources>

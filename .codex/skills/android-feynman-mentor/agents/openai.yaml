@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Feynman Mentor"
+  short_description: "Review Android tasks, teach deeply, and assign targeted drills."
+  default_prompt: "Use $android-feynman-mentor to review my handwritten Android task, explain every weak point from first principles, and assign drills."
